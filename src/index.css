@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* Colours and fonts for the whole app.
+   Warm cream background, deep green for actions, marigold and kumkum red as accents.
+   Use them in classes like bg-teal, text-ink, bg-marigold/15. */
+@theme {
+  --color-cream: #fff8ee;
+  --color-sand: #f2e5d2;
+  --color-ink: #2b2118;
+  --color-teal: #0e6e5c;
+  --color-marigold: #f2a007;
+  --color-kumkum: #b4233c;
+  --color-leaf: #2f8f46;
+
+  --font-sans: 'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif;
+}
+
+/* Bigger base text: easier to read for moms. */
+html {
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+/* Telugu and Kannada letters are tall: give lines more room. */
+:lang(te),
+:lang(kn),
+:lang(hi) {
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-marigold);
+  outline-offset: 2px;
+}
